@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     bun2nix = {
-      url = "github:baileyluTCD/bun2nix";
+      url = "github:nix-community/bun2nix/1.5.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
