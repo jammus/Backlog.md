@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     bun2nix = {
-      url = "github:baileyluTCD/bun2nix";
+      url = "github:nix-community/bun2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -49,12 +49,16 @@
           ]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
         '';
 
-        backlog-md = bun2nix.lib.${system}.mkBunDerivation {
+        bun2nixPkg = bun2nix.packages.${system}.default;
+
+        backlog-md = bun2nixPkg.mkDerivation {
           pname = "backlog";
           inherit version;
           src = ./.;
           packageJson = ./package.json;
-          bunNix = ./bun.nix;
+          bunDeps = bun2nixPkg.fetchBunDeps {
+            bunNix = ./bun.nix;
+          };
 
           nativeBuildInputs = with pkgs; [ bun git rsync ];
           
